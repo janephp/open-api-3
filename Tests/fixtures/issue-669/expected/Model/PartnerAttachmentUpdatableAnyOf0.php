@@ -4,17 +4,17 @@ namespace Jane\Generated\DigitalOcean\Model;
 
 use Jane\Generated\DigitalOcean\Runtime\AdditionalAndPatternProperties;
 use Jane\Generated\DigitalOcean\Runtime\AdditionalPropertiesInterface;
-class PartnerAttachmentUpdatableAnyOf implements AdditionalPropertiesInterface
+class PartnerAttachmentUpdatableAnyOf0 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * BGP configurations
+     * The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and periods.
      *
-     * @var PartnerAttachmentUpdatableAnyOfBgp
+     * @var string
      */
-    public PartnerAttachmentUpdatableAnyOfBgp $bgp;
+    public string $name;
     public function definedProperties(): array
     {
-        return ['bgp' => 'bgp'];
+        return ['name' => 'name'];
     }
 }

@@ -4,7 +4,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterT
 
 use Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\AdditionalAndPatternProperties;
 use Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\AdditionalPropertiesInterface;
-class FooBarAnyOf implements AdditionalPropertiesInterface
+class FooBarAnyOf1 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**

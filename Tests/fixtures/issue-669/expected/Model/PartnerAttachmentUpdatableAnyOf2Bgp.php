@@ -4,7 +4,7 @@ namespace Jane\Generated\DigitalOcean\Model;
 
 use Jane\Generated\DigitalOcean\Runtime\AdditionalAndPatternProperties;
 use Jane\Generated\DigitalOcean\Runtime\AdditionalPropertiesInterface;
-class PartnerAttachmentUpdatableAnyOfBgp implements AdditionalPropertiesInterface
+class PartnerAttachmentUpdatableAnyOf2Bgp implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**

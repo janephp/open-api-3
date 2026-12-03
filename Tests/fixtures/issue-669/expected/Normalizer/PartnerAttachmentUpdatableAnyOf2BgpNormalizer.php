@@ -11,7 +11,7 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
-class PartnerAttachmentUpdatableAnyOfBgpNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class PartnerAttachmentUpdatableAnyOf2BgpNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
 {
     use DenormalizerAwareTrait;
     use NormalizerAwareTrait;
@@ -19,15 +19,15 @@ class PartnerAttachmentUpdatableAnyOfBgpNormalizer implements DenormalizerInterf
     use ValidatorTrait;
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $type === \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOfBgp::class;
+        return $type === \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class;
     }
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        return is_object($data) && get_class($data) === \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOfBgp::class;
+        return is_object($data) && get_class($data) === \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class;
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $object = new \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOfBgp();
+        $object = new \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp();
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
@@ -76,6 +76,6 @@ class PartnerAttachmentUpdatableAnyOfBgpNormalizer implements DenormalizerInterf
     }
     public function getSupportedTypes(?string $format = null): array
     {
-        return [\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOfBgp::class => false];
+        return [\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class => false];
     }
 }

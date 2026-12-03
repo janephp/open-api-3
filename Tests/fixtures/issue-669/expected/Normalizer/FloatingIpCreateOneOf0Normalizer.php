@@ -1,17 +1,17 @@
 <?php
 
-namespace CreditSafe\API\Normalizer;
+namespace Jane\Generated\DigitalOcean\Normalizer;
 
 use Jane\Component\JsonSchemaRuntime\Reference;
-use CreditSafe\API\Runtime\Normalizer\CheckArray;
-use CreditSafe\API\Runtime\Normalizer\ValidatorTrait;
+use Jane\Generated\DigitalOcean\Runtime\Normalizer\CheckArray;
+use Jane\Generated\DigitalOcean\Runtime\Normalizer\ValidatorTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
-class CompletedFreshInvestigationSectionsItemAnyOfNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class FloatingIpCreateOneOf0Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
 {
     use DenormalizerAwareTrait;
     use NormalizerAwareTrait;
@@ -19,15 +19,15 @@ class CompletedFreshInvestigationSectionsItemAnyOfNormalizer implements Denormal
     use ValidatorTrait;
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $type === \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf::class;
+        return $type === \Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf0::class;
     }
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        return is_object($data) && get_class($data) === \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf::class;
+        return is_object($data) && get_class($data) === \Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf0::class;
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $object = new \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf();
+        $object = new \Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf0();
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
@@ -37,21 +37,9 @@ class CompletedFreshInvestigationSectionsItemAnyOfNormalizer implements Denormal
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('content', $data)) {
-            $object->content = $data['content'];
-            unset($data['content']);
-        }
-        if (\array_key_exists('contentType', $data)) {
-            $object->contentType = $data['contentType'];
-            unset($data['contentType']);
-        }
-        if (\array_key_exists('creationDate', $data)) {
-            $object->creationDate = $data['creationDate'];
-            unset($data['creationDate']);
-        }
-        if (\array_key_exists('name', $data)) {
-            $object->name = $data['name'];
-            unset($data['name']);
+        if (\array_key_exists('droplet_id', $data)) {
+            $object->dropletId = $data['droplet_id'];
+            unset($data['droplet_id']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -63,18 +51,7 @@ class CompletedFreshInvestigationSectionsItemAnyOfNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('content', get_object_vars($data)) && null !== ($data->content ?? null)) {
-            $dataArray['content'] = $data->content;
-        }
-        if (array_key_exists('contentType', get_object_vars($data)) && null !== ($data->contentType ?? null)) {
-            $dataArray['contentType'] = $data->contentType;
-        }
-        if (array_key_exists('creationDate', get_object_vars($data)) && null !== ($data->creationDate ?? null)) {
-            $dataArray['creationDate'] = $data->creationDate;
-        }
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
-        }
+        $dataArray['droplet_id'] = $data->dropletId;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
@@ -84,6 +61,6 @@ class CompletedFreshInvestigationSectionsItemAnyOfNormalizer implements Denormal
     }
     public function getSupportedTypes(?string $format = null): array
     {
-        return [\CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf::class => false];
+        return [\Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf0::class => false];
     }
 }
