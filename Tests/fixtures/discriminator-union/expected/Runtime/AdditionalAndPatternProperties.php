@@ -1,6 +1,6 @@
 <?php
 
-namespace Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Runtime;
+namespace Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Runtime;
 
 trait AdditionalAndPatternProperties
 {

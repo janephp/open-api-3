@@ -1,17 +1,17 @@
 <?php
 
-namespace Jane\Generated\DigitalOcean\Normalizer;
+namespace Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Normalizer;
 
 use Jane\Component\JsonSchemaRuntime\Reference;
-use Jane\Generated\DigitalOcean\Runtime\Normalizer\CheckArray;
-use Jane\Generated\DigitalOcean\Runtime\Normalizer\ValidatorTrait;
+use Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Runtime\Normalizer\CheckArray;
+use Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Runtime\Normalizer\ValidatorTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
-class DatabaseClusterAutoscaleNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OwnerInlineBranchOneOf1Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
 {
     use DenormalizerAwareTrait;
     use NormalizerAwareTrait;
@@ -19,17 +19,20 @@ class DatabaseClusterAutoscaleNormalizer implements DenormalizerInterface, Norma
     use ValidatorTrait;
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $type === \Jane\Generated\DigitalOcean\Model\DatabaseClusterAutoscale::class;
+        return $type === \Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\OwnerInlineBranchOneOf1::class;
     }
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        return is_object($data) && get_class($data) === \Jane\Generated\DigitalOcean\Model\DatabaseClusterAutoscale::class;
+        return is_object($data) && get_class($data) === \Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\OwnerInlineBranchOneOf1::class;
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $object = new \Jane\Generated\DigitalOcean\Model\DatabaseClusterAutoscale();
+        $object = new \Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\OwnerInlineBranchOneOf1();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\OwnerInlineBranchOneOf1::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -37,9 +40,13 @@ class DatabaseClusterAutoscaleNormalizer implements DenormalizerInterface, Norma
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('storage', $data)) {
-            $object->storage = $this->denormalizer->denormalize($data['storage'], \Jane\Generated\DigitalOcean\Model\DatabaseAutoscaleParamsStorage::class, 'json', $context);
-            unset($data['storage']);
+        if (\array_key_exists('petType', $data)) {
+            $object->petType = $data['petType'];
+            unset($data['petType']);
+        }
+        if (\array_key_exists('wings', $data)) {
+            $object->wings = $data['wings'];
+            unset($data['wings']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -51,9 +58,11 @@ class DatabaseClusterAutoscaleNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('storage', get_object_vars($data)) && null !== ($data->storage ?? null)) {
-            $normalized = $this->normalizer->normalize($data->storage, 'json', $context);
-            $dataArray['storage'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('petType', get_object_vars($data)) && null !== ($data->petType ?? null)) {
+            $dataArray['petType'] = $data->petType;
+        }
+        if (array_key_exists('wings', get_object_vars($data)) && null !== ($data->wings ?? null)) {
+            $dataArray['wings'] = $data->wings;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -64,6 +73,6 @@ class DatabaseClusterAutoscaleNormalizer implements DenormalizerInterface, Norma
     }
     public function getSupportedTypes(?string $format = null): array
     {
-        return [\Jane\Generated\DigitalOcean\Model\DatabaseClusterAutoscale::class => false];
+        return [\Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\OwnerInlineBranchOneOf1::class => false];
     }
 }

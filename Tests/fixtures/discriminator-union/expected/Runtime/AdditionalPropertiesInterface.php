@@ -1,6 +1,6 @@
 <?php
 
-namespace Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Runtime;
+namespace Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Runtime;
 
 interface AdditionalPropertiesInterface extends \IteratorAggregate, \Countable, \ArrayAccess, \JsonSerializable
 {
